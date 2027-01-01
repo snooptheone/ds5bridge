@@ -118,7 +118,7 @@ uninstall:
 	      $(DESTDIR)$(MODULESDIR)/ds5bridge.conf $(DESTDIR)$(UDEVDIR)/71-ds5bridge.rules $(DESTDIR)$(UDEVDIR)/72-ds5bridge-hide.rules \
 	      $(DESTDIR)$(WPCONFDIR)/90-dualsense.conf $(DESTDIR)$(WPLUADIR)/90-dualsense.lua
 	rm -f $(DESTDIR)$(DOCDIR)/README.md $(DESTDIR)$(DOCDIR)/PROTOCOL.md $(DESTDIR)$(DOCDIR)/contrib/README.md $(DESTDIR)$(DOCDIR)/contrib/hid-playstation-mic.patch
-	-rmdir $(DESTDIR)$(SYSTEMDDIR)/sleep.target.wants 2>/dev/null
+	rmdir $(DESTDIR)$(SYSTEMDDIR)/sleep.target.wants 2>/dev/null || true
 	-rmdir $(DESTDIR)$(DOCDIR)/contrib $(DESTDIR)$(DOCDIR) 2>/dev/null
 	@if [ -z "$(DESTDIR)" ]; then systemctl daemon-reload; udevadm control --reload; udevadm trigger --subsystem-match=hidraw --subsystem-match=input --action=change; fi   # a pad that is connected right now gets its normal permissions back
 
