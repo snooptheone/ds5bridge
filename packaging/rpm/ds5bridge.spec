@@ -2,7 +2,7 @@
 # Build: tarball from `git archive --prefix=ds5bridge-VERSION/ -o ds5bridge-VERSION.tar.gz vVERSION`, then
 #   rpmbuild -ba packaging/rpm/ds5bridge.spec --define "_sourcedir DIR_WITH_THE_TARBALL"
 Name:           ds5bridge
-Version:        0.1.0
+Version:        0.1.1
 Release:        1%{?dist}
 Summary:        Bluetooth DualSense as a virtual USB DualSense
 License:        GPL-3.0-or-later
@@ -75,5 +75,8 @@ fi
 %{_datadir}/wireplumber/wireplumber.conf.d/90-dualsense.conf
 
 %changelog
+* Fri Jan 01 2027 Anderson S. <4625164+snooptheone@users.noreply.github.com> - 0.1.1-1
+- Suspend no longer fails while a virtual pad is attached.
+
 * Sun Oct 11 2026 Anderson S. <4625164+snooptheone@users.noreply.github.com> - 0.1.0-1
 - Initial release.

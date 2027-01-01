@@ -1,3 +1,9 @@
+ds5bridge (0.1.1) unstable; urgency=medium
+
+  * Suspend no longer fails while a virtual pad is attached.
+
+ -- Anderson S. <4625164+snooptheone@users.noreply.github.com>  Fri, 01 Jan 2027 18:30:00 -0300
+
 ds5bridge (0.1.0) unstable; urgency=medium
 
   * Initial release.

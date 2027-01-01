@@ -5,7 +5,7 @@
 #   DS5_SRC=file:///path/to/clone DS5_REF=commit=<sha> makepkg -f
 # Leave them unset to build the release tag from GitHub.
 pkgname=ds5bridge
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Bluetooth DualSense as a virtual USB DualSense: adaptive triggers, haptics and the speaker for Proton/Wine games'
 arch=('x86_64' 'aarch64')

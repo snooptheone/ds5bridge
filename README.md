@@ -93,14 +93,14 @@ cd ds5bridge/packaging/arch
 makepkg -si
 ```
 
-**Or install the package from a release** (single versions are not signed; compare the file with `SHA256SUMS`): `sudo pacman -U ds5bridge-0.1.0-1-x86_64.pkg.tar.zst`.
+**Or install the package from a release** (single versions are not signed; compare the file with `SHA256SUMS`): `sudo pacman -U ds5bridge-0.1.1-1-x86_64.pkg.tar.zst`.
 
 ### Ubuntu and Debian
 
 Download the `.deb` for your release from the Releases page (`ubuntu24.04` or `ubuntu26.04` in the name; the same version is built on each. Those two are the tested releases; other Debian-based systems are not tested) and install it with apt, which also pulls the dependencies (`libopus0`, `kmod`, `udev`):
 
 ```bash
-sudo apt install ./ds5bridge_0.1.0_amd64_ubuntu24.04.deb
+sudo apt install ./ds5bridge_0.1.1_amd64_ubuntu24.04.deb
 ```
 
 Remove it with `sudo apt remove ds5bridge` (the real pad gets its normal permissions back).
@@ -108,7 +108,7 @@ Remove it with `sudo apt remove ds5bridge` (the real pad gets its normal permiss
 ### Fedora and other RPM distributions
 
 ```bash
-sudo dnf install ./ds5bridge-0.1.0-1.fc44.x86_64.rpm
+sudo dnf install ./ds5bridge-0.1.1-1.fc44.x86_64.rpm
 ```
 
 ### Any other distribution: install by hand

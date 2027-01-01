@@ -1,6 +1,6 @@
 pkgbase = ds5bridge
 	pkgdesc = Bluetooth DualSense as a virtual USB DualSense: adaptive triggers, haptics and the speaker for Proton/Wine games
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/snooptheone/ds5bridge
 	install = ds5bridge.install
@@ -15,7 +15,7 @@ pkgbase = ds5bridge
 	optdepends = bluez: the Bluetooth stack the pad connects through
 	optdepends = wireplumber: reads the pad audio rule this package installs (the controller speaker and haptics need it)
 	options = !debug
-	source = ds5bridge::git+https://github.com/snooptheone/ds5bridge.git#tag=v0.1.0
+	source = ds5bridge::git+https://github.com/snooptheone/ds5bridge.git#tag=v0.1.1
 	b2sums = SKIP
 
 pkgname = ds5bridge

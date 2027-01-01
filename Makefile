@@ -4,7 +4,7 @@ CC      ?= cc
 CFLAGS  ?= -O2 -std=gnu11 -Wall -Wextra -Wno-format-truncation -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fPIE
 LDFLAGS ?= -pie -Wl,-z,relro,-z,now   # the daemon runs as root
 # Keep VERSION in step with packaging/arch/PKGBUILD, debian/changelog and packaging/rpm/ds5bridge.spec (tests/test_packaging.sh checks). No comment after the value: make would keep the blanks.
-VERSION ?= 0.1.0
+VERSION ?= 0.1.1
 VERDEF   = -DDS5_VERSION='"$(VERSION)"'
 PREFIX  ?= /usr/local
 # Where `make install` puts the system files. The defaults suit a manual install (the admin's /etc); packages override them with the vendor directories:
