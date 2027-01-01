@@ -108,7 +108,7 @@ Remove it with `sudo apt remove ds5bridge` (the real pad gets its normal permiss
 ### Fedora and other RPM distributions
 
 ```bash
-sudo dnf install ./ds5bridge-0.1.1-1.fc44.x86_64.rpm
+sudo dnf install ./ds5bridge-0.1.1-1.fc*.x86_64.rpm
 ```
 
 ### Any other distribution: install by hand
