@@ -96,6 +96,9 @@ install: all
 	install -Dm755 bin/ds5ctl    $(DESTDIR)$(PREFIX)/bin/ds5ctl
 	install -d $(DESTDIR)$(SYSTEMDDIR)
 	sed 's|@BINDIR@|$(PREFIX)/bin|' service/ds5bridge.service.in > $(DESTDIR)$(SYSTEMDDIR)/ds5bridge.service
+	install -Dm644 service/ds5bridge-sleep.service $(DESTDIR)$(SYSTEMDDIR)/ds5bridge-sleep.service
+	install -d $(DESTDIR)$(SYSTEMDDIR)/sleep.target.wants
+	ln -sf ../ds5bridge-sleep.service $(DESTDIR)$(SYSTEMDDIR)/sleep.target.wants/ds5bridge-sleep.service
 	install -Dm644 service/ds5bridge-modules.conf  $(DESTDIR)$(MODULESDIR)/ds5bridge.conf
 	install -Dm644 service/71-ds5bridge.rules      $(DESTDIR)$(UDEVDIR)/71-ds5bridge.rules
 	install -Dm644 service/72-ds5bridge-hide.rules $(DESTDIR)$(UDEVDIR)/72-ds5bridge-hide.rules
@@ -111,9 +114,11 @@ install: all
 uninstall:
 	@if [ -z "$(DESTDIR)" ]; then systemctl disable --now ds5bridge.service 2>/dev/null || true; fi   # never touch the running system when staging into a DESTDIR
 	rm -f $(DESTDIR)$(PREFIX)/bin/ds5bridge $(DESTDIR)$(PREFIX)/bin/ds5ctl $(DESTDIR)$(PREFIX)/bin/ds5fw \
-	      $(DESTDIR)$(SYSTEMDDIR)/ds5bridge.service $(DESTDIR)$(MODULESDIR)/ds5bridge.conf $(DESTDIR)$(UDEVDIR)/71-ds5bridge.rules $(DESTDIR)$(UDEVDIR)/72-ds5bridge-hide.rules \
+	      $(DESTDIR)$(SYSTEMDDIR)/ds5bridge.service $(DESTDIR)$(SYSTEMDDIR)/ds5bridge-sleep.service $(DESTDIR)$(SYSTEMDDIR)/sleep.target.wants/ds5bridge-sleep.service \
+	      $(DESTDIR)$(MODULESDIR)/ds5bridge.conf $(DESTDIR)$(UDEVDIR)/71-ds5bridge.rules $(DESTDIR)$(UDEVDIR)/72-ds5bridge-hide.rules \
 	      $(DESTDIR)$(WPCONFDIR)/90-dualsense.conf $(DESTDIR)$(WPLUADIR)/90-dualsense.lua
 	rm -f $(DESTDIR)$(DOCDIR)/README.md $(DESTDIR)$(DOCDIR)/PROTOCOL.md $(DESTDIR)$(DOCDIR)/contrib/README.md $(DESTDIR)$(DOCDIR)/contrib/hid-playstation-mic.patch
+	-rmdir $(DESTDIR)$(SYSTEMDDIR)/sleep.target.wants 2>/dev/null
 	-rmdir $(DESTDIR)$(DOCDIR)/contrib $(DESTDIR)$(DOCDIR) 2>/dev/null
 	@if [ -z "$(DESTDIR)" ]; then systemctl daemon-reload; udevadm control --reload; udevadm trigger --subsystem-match=hidraw --subsystem-match=input --action=change; fi   # a pad that is connected right now gets its normal permissions back
 
