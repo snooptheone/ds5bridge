@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Anderson S.
+# vhci_hcd refuses to suspend while a virtual pad is attached: stop ds5bridge before sleep and start it again afterwards (also when the suspend fails, and when
+# the Bluetooth pad never dropped, so udev would not start it: rule 72 keeps the real pad hidden). Pulled in by the sleep.target.wants link, no "enable" needed.
+# shortcut: a pad that connects after the stop and before the machine sleeps starts ds5bridge again, and that one suspend fails (-16). Blocking starts while
+# sleep.target is active also drops a pad that connects right after resume; revisit if the failed suspend is seen in practice.
+[Unit]
+Description=Stop ds5bridge while the system sleeps
+DefaultDependencies=no
+StopWhenUnneeded=yes
+Before=sleep.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# skips the whole unit, ExecStop included, when ds5bridge was not running
+ExecCondition=/usr/bin/env systemctl is-active --quiet ds5bridge.service
+ExecStart=-/usr/bin/env systemctl stop ds5bridge.service
+ExecStop=/usr/bin/env systemctl --no-block start ds5bridge.service

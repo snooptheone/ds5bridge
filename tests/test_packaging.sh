@@ -24,8 +24,9 @@ tmp=$(mktemp -d)
 trap 'rm -r "$tmp"' EXIT
 make -s install DESTDIR="$tmp" PREFIX=/usr SYSTEMDDIR=/usr/lib/systemd/system UDEVDIR=/usr/lib/udev/rules.d MODULESDIR=/usr/lib/modules-load.d DOCDIR=/usr/share/doc/ds5bridge \
   WPCONFDIR=/usr/share/wireplumber/wireplumber.conf.d WPLUADIR=/usr/share/wireplumber/main.lua.d WPSTYLE=0.5 >/dev/null
-got=$(cd "$tmp" && find . -type f | sort)
-want=$(printf '%s\n' ./usr/bin/ds5bridge ./usr/bin/ds5ctl ./usr/lib/modules-load.d/ds5bridge.conf ./usr/lib/systemd/system/ds5bridge.service ./usr/lib/udev/rules.d/71-ds5bridge.rules \
+got=$(cd "$tmp" && find . \( -type f -o -type l \) | sort)
+want=$(printf '%s\n' ./usr/bin/ds5bridge ./usr/bin/ds5ctl ./usr/lib/modules-load.d/ds5bridge.conf ./usr/lib/systemd/system/ds5bridge.service ./usr/lib/systemd/system/ds5bridge-sleep.service \
+       ./usr/lib/systemd/system/sleep.target.wants/ds5bridge-sleep.service ./usr/lib/udev/rules.d/71-ds5bridge.rules \
        ./usr/lib/udev/rules.d/72-ds5bridge-hide.rules ./usr/share/doc/ds5bridge/PROTOCOL.md ./usr/share/doc/ds5bridge/README.md ./usr/share/doc/ds5bridge/contrib/README.md \
        ./usr/share/doc/ds5bridge/contrib/hid-playstation-mic.patch ./usr/share/wireplumber/wireplumber.conf.d/90-dualsense.conf | sort)
 [ "$got" = "$want" ] || { bad "the staged tree differs from the expected one (- expected, + installed):"; printf '%s\n' "$want" > "$tmp/.want"; printf '%s\n' "$got" | diff -u "$tmp/.want" - || true; }
@@ -37,7 +38,7 @@ grep -q '^StartLimitIntervalSec=0' "$tmp/usr/lib/systemd/system/ds5bridge.servic
 for f in packaging/arch/PKGBUILD debian/rules; do
   for d in /usr/lib/systemd/system /usr/lib/udev/rules.d /usr/lib/modules-load.d /usr/share/wireplumber/wireplumber.conf.d /usr/share/wireplumber/main.lua.d; do grep -qF "$d" "$f" || bad "$f does not install into $d"; done
 done
-for m in '%{_unitdir}' '%{_udevrulesdir}' '%{_modulesloaddir}' '%{_datadir}/wireplumber/wireplumber.conf.d' 'WPSTYLE=0.5'; do grep -qF "$m" packaging/rpm/ds5bridge.spec || bad "the spec does not use $m"; done
+for m in '%{_unitdir}' '%{_udevrulesdir}' '%{_modulesloaddir}' '%{_datadir}/wireplumber/wireplumber.conf.d' 'WPSTYLE=0.5' '%{_unitdir}/ds5bridge-sleep.service' '%{_unitdir}/sleep.target.wants/ds5bridge-sleep.service'; do grep -qF "$m" packaging/rpm/ds5bridge.spec || bad "the spec does not use $m"; done
 grep -q 'WPSTYLE' debian/rules || bad "debian/rules does not choose the WirePlumber rule"
 grep -q 'WPSTYLE=0.5' packaging/arch/PKGBUILD || bad "the PKGBUILD does not install the WirePlumber 0.5 rule"
 grep -q 'ds5fw' packaging/rpm/ds5bridge.spec packaging/arch/PKGBUILD debian/rules && bad "a recipe mentions the firmware flasher, which is not installed"

@@ -67,6 +67,8 @@ fi
 %{_bindir}/ds5bridge
 %{_bindir}/ds5ctl
 %{_unitdir}/ds5bridge.service
+%{_unitdir}/ds5bridge-sleep.service
+%{_unitdir}/sleep.target.wants/ds5bridge-sleep.service
 %{_udevrulesdir}/71-ds5bridge.rules
 %{_udevrulesdir}/72-ds5bridge-hide.rules
 %{_modulesloaddir}/ds5bridge.conf
